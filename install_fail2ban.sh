@@ -65,9 +65,9 @@ echo "[2/5] 写入 fail2ban 配置（覆盖旧配置）..."
 
 $SUDO tee /etc/fail2ban/jail.local >/dev/null <<'EOF'
 [DEFAULT]
-bantime = 15d
+bantime = 3d
 findtime = 24h
-maxretry = 5
+maxretry = 3
 
 [sshd]
 enabled = true
