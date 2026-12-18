@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 set -e
@@ -66,6 +67,7 @@ echo "[2/5] 写入 fail2ban 配置（覆盖旧配置）..."
 $SUDO tee /etc/fail2ban/jail.local >/dev/null <<'EOF'
 [DEFAULT]
 bantime = 3d
+bantime.increment = true
 findtime = 24h
 maxretry = 3
 
@@ -90,6 +92,7 @@ echo "[4/5] 获取当前生效配置..."
 BAN_TIME=$($SUDO fail2ban-client get sshd bantime 2>/dev/null || echo "N/A")
 FIND_TIME=$($SUDO fail2ban-client get sshd findtime 2>/dev/null || echo "N/A")
 MAX_RETRY=$($SUDO fail2ban-client get sshd maxretry 2>/dev/null || echo "N/A")
+BAN_INCREMENT=$($SUDO fail2ban-client get sshd bantime.increment 2>/dev/null || echo "N/A")
 
 # -------------------------------
 # 7. 状态面板
@@ -98,16 +101,17 @@ echo ""
 echo "======================================"
 echo "        FAIL2BAN STATUS PANEL"
 echo "======================================"
-echo "System        : $OS"
-echo "Service       : fail2ban"
+echo "System          : $OS"
+echo "Service         : fail2ban"
 echo "--------------------------------------"
-echo "bantime       : $BAN_TIME"
-echo "findtime      : $FIND_TIME"
-echo "maxretry      : $MAX_RETRY"
+echo "bantime         : $BAN_TIME"
+echo "bantime.increment: $BAN_INCREMENT"
+echo "findtime        : $FIND_TIME"
+echo "maxretry        : $MAX_RETRY"
 echo "--------------------------------------"
-echo "SSH Protection: ENABLED"
-echo "Status        : ACTIVE ✅"
-echo "Policy        : Brute-force protection"
+echo "SSH Protection  : ENABLED"
+echo "Status          : ACTIVE"
+echo "Policy          : Brute-force protection"
 echo "======================================"
 echo "Install completed successfully."
 echo "======================================"
